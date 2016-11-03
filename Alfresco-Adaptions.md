@@ -11,4 +11,4 @@ The following properties can be overriden with a value of _false_ to disable thi
 ## Multi-Tenant Synchronization
 
 In order to support user / group synchronization for multiple tenants, this module removes the default synchronization job, dynamically creates synchronization jobs for each tenant enabled for the synchronization feature and enhances the ChainingUserRegistrySynchronizer with a different implementation class.
-The property _acosix.mtsupport.synchronization.enableMultiTenantUserRegistrySynchronization_ can be overriden with a value of _false_ to disable this enhancement.
+The property "acosix.mtsupport.synchronization.enableMultiTenantUserRegistrySynchronization" can be overriden with a value of _false_ to disable this enhancement.
