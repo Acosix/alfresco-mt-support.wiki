@@ -8,7 +8,7 @@ The enhancement to the Synchronization subsystem is enabled by default when the 
 synchronization.enabledTenants=-default-,firstTenantDomain,secondTenantDomain
 ```
 
-In order to completely disable the enhancement the property _acosix.mtsupport.synchronization.enableMultiTenantUserRegistrySynchronization_ can be set to *false* in the alfresco-global.properties file.
+In order to completely disable the enhancement the property "acosix.mtsupport.synchronization.enableMultiTenantUserRegistrySynchronization" can be set to *false* in the alfresco-global.properties file.
 
 ## Differences to default Alfresco Synchronization
 
