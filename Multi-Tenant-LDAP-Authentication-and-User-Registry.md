@@ -43,14 +43,34 @@ This example illustrates how it is possible to use a single LDAP subsystem insta
 1. reusable tenant setting specific (_ldap.\<tenant\>.xyz_)
 1. global reusable setting (_ldap.xyz_)
 
+## Configurable Attribute Mappings
+
+If custom LDAP attributes should be mapped to user and group nodes in Alfresco, the default LDAP subsystems require the modification of the Spring XML files for the user registry. This module simplifies configuration of custom attribute mappings by allowing mappings to be configured via properties. This configuration also allows to configure static default values for specific user / group node properties when an entity does not have a specific attribute in the LDAP server.
+
+The following is an example of how custom person attribute mappings can be configured:
+```
+# globally set the set of custom person attribute properties we want to map
+ldap.synchronization.personAttributeMapping.customMappings=cm:title,cm:description
+# restrict the set for the default tenant
+ldap.synchronization.-default-.personAttributeMapping.customMappings=cm:title
+
+# map the LDAP displayName/description as the cm:title/cm:description in Alfresco
+ldap.synchronization.personAttributeMapping.cm\:title=displayName
+ldap.synchronization.personAttributeMapping.cm\:description=description
+# map a LDAP title as cm:title for the default tenant
+ldap.synchronization.-default-.personAttributeMapping.cm\:title=title
+```
+
 ## Supported Properties
 
 This module supports all the [configuration properties](http://docs.alfresco.com/5.1/concepts/auth-ldap-props.html) available to configure the out-of-the-box LDAP subsystem. This allows for a simple drop-in switchover.
 
 ### Meta
+
 * ldap.enabledTenants
 
 ### Authentication-only
+
 * ldap.authentication.active
 * ldap.authentication.allowGuestLogin
 * ldap.authentication.stripTenantDomainForAuthentication
@@ -61,6 +81,7 @@ This module supports all the [configuration properties](http://docs.alfresco.com
 * ldap.authentication.authenticateFTP
 
 ### Synchronization-only
+
 * ldap.synchronization.active
 * ldap.synchronization.queryBatchSize
 * ldap.synchronization.attributeBatchSize
@@ -85,7 +106,19 @@ This module supports all the [configuration properties](http://docs.alfresco.com
 * ldap.synchronization.groupMemberAttributeName
 * ldap.synchronization.enableProgressEstimation
 
+For custom attribute mappings and attribute defaults:
+* ldap.synchronization.personAttributeMapping.customMappings
+* ldap.synchronization.personAttributeMapping.\<propertyName\>
+* ldap.synchronization.groupAttributeMapping.customMappings
+* ldap.synchronization.groupAttributeMapping.\<propertyName\>
+* ldap.synchronization.personAttributeDefaults.customMappings
+* ldap.synchronization.personAttributeDefaults.\<propertyName\>
+* ldap.synchronization.groupAttributeDefaults.customMappings
+* ldap.synchronization.groupAttributeDefaults.\<propertyName\>
+
+
 ### Generic
+
 * ldap.java.naming.factory.initial
 * ldap.java.naming.provider.url
 * ldap.java.naming.ldap.factory.socket
