@@ -38,9 +38,9 @@ ldap.authentication.-default-.java.naming.provider.url=ldap://openldap.domain.co
 ```
 This example illustrates how it is possible to use a single LDAP subsystem instance to connect to different LDAP servers for different tenants, simply by listing different URLs for individual tenants. The precedence of these settings from most-specific to global is:
 
-1. tenant and usage specific (_ldap.<use>.<tenant>.xyz_)
-1. reusable setting for usage (_ldap.<use>.xyz_)
-1. reusable tenant setting specific (_ldap.<tenant>.xyz_)
+1. tenant and usage specific (_ldap.\<use\>.\<tenant\>.xyz_)
+1. reusable setting for usage (_ldap.\<use\>.xyz_)
+1. reusable tenant setting specific (_ldap.\<tenant\>.xyz_)
 1. global reusable setting (_ldap.xyz_)
 
 ## Supported Properties
