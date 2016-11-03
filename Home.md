@@ -5,5 +5,5 @@
 
 ### Other
 
-* [Compatibility](compatibility)
+* [Compatibility](Compatibility)
 * [Adaptions to default Alfresco components](Alfresco-Adaptions)
