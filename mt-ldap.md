@@ -21,9 +21,7 @@ By default the subsystems are enabled only for the default tenant which also exi
 ldap.enabledTenants=-default-,firstTenantDomain,secondTenantDomain
 ```
 
-## Settings
-
-This module supports all the [configuration properties](http://docs.alfresco.com/5.1/concepts/auth-ldap-props.html) available to configure the out-of-the-box LDAP subsystem. This allows for a simple drop-in switchover.
+## Reusable and Tenant-specific Settings
 
 For most configurations the module allows up to three distinct types of expressing a configuration setting:
 ```
@@ -45,36 +43,70 @@ This example illustrates how it is possible to use a single LDAP subsystem insta
 1. reusable tenant setting specific (_ldap.<tenant>.xyz_)
 1. global reusable setting (_ldap.xyz_)
 
-The following lists all the supported (base) properties and maps them to the corresponding name used in the Alfresco documentation. All properties that already start with _ldap.authentication_ or _ldap.synchronization_ only apply to the specific functionality and there is no global setting. Except for _ldap.enabledTenants_, all properties support tenant-specific overrides. In order to define a tenant-specific override, simply insert the name of the tenant immediately after _ldap.authentication_, _ldap.synchronization_ or _ldap_.
+## Supported Properties
 
-| Name | Name in Alfresco documentation | Description |
-| :--- | :-- | :-- |
-| ldap.enabledTenants | N/A | Defines the set of tenants handled by the subsystem instance |
-| ldap.authentication.active | ldap.authentication.active |  |
-| ldap.authentication.allowGuestLogin | ldap.authentication.allowGuestLogin |  |
-| ldap.authentication.stripTenantDomainForAuthentication | N/A | Defines if the tenant domain suffix should be stripped from the user name before passing it on to the LDAP system for lookup / authentication |
-| ldap.authentication.userNameFormat | ldap.authentication.userNameFormat |  |
-| ldap.authentication.escapeCommasInBind | ldap.authentication.escapeCommasInBind |  |
-| ldap.authentication.escapeCommasInUid | ldap.authentication.escapeCommasInUid |  |
-| ldap.authentication.defaultAdministratorUserNames | ldap.authentication.defaultAdministratorUserNames |  |
-| ldap.authentication.authenticateFTP | ldap.authentication.authenticateFTP |  |
-| ldap.synchronization.active | ldap.synchronization.active|  |
-| ldap.synchronization.queryBatchSize | ldap.synchronization.queryBatchSize |  |
-| ldap.synchronization.attributeBatchSize | ldap.synchronization.attributeBatchSize |  |
-| ldap.synchronization.groupQuery | ldap.synchronization.groupQuery |  |
-| ldap.synchronization.groupDifferentialQuery | ldap.synchronization.groupDifferentialQuery |  |
-| ldap.synchronization.personQuery | ldap.synchronization.personQuery |  |
-| ldap.synchronization.personDifferentialQuery | ldap.synchronization.personDifferentialQuery |  |
-| ldap.synchronization.groupSearchBase | ldap.synchronization.groupSearchBase |  |
-| ldap.synchronization.userSearchBase | ldap.synchronization.userSearchBase |  |
-| ldap.synchronization.modifyTimestampAttributeName | ldap.synchronization.modifyTimestampAttributeName |  |
-| ldap.synchronization.timestampFormat | ldap.synchronization.timestampFormat |  |
-| ldap.synchronization.userIdAttributeName | ldap.synchronization.userIdAttributeName |  |
-| ldap.synchronization.userFirstNameAttributeName | ldap.synchronization.userFirstNameAttributeName |  |
-| ldap.synchronization.userLastNameAttributeName | ldap.synchronization.userLastNameAttributeName |  |
-| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
-| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
-| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
-| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
-| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
-| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
+This module supports all the [configuration properties](http://docs.alfresco.com/5.1/concepts/auth-ldap-props.html) available to configure the out-of-the-box LDAP subsystem. This allows for a simple drop-in switchover.
+
+### Meta
+* ldap.enabledTenants
+
+### Authentication-only
+* ldap.authentication.active
+* ldap.authentication.allowGuestLogin
+* ldap.authentication.stripTenantDomainForAuthentication
+* ldap.authentication.userNameFormat
+* ldap.authentication.escapeCommasInBind
+* ldap.authentication.escapeCommasInUid
+* ldap.authentication.defaultAdministratorUserNames
+* ldap.authentication.authenticateFTP
+
+### Synchronization-only
+* ldap.synchronization.active
+* ldap.synchronization.queryBatchSize
+* ldap.synchronization.attributeBatchSize
+* ldap.synchronization.groupQuery
+* ldap.synchronization.groupDifferentialQuery
+* ldap.synchronization.personQuery
+* ldap.synchronization.personDifferentialQuery
+* ldap.synchronization.groupSearchBase
+* ldap.synchronization.userSearchBase
+* ldap.synchronization.modifyTimestampAttributeName
+* ldap.synchronization.timestampFormat
+* ldap.synchronization.userIdAttributeName
+* ldap.synchronization.userFirstNameAttributeName
+* ldap.synchronization.userLastNameAttributeName
+* ldap.synchronization.userEmailAttributeName
+* ldap.synchronization.userOrganizationalIdAttributeName
+* ldap.synchronization.defaultHomeFolderProvider
+* ldap.synchronization.groupIdAttributeName
+* ldap.synchronization.groupDisplayNameAttributeName
+* ldap.synchronization.groupType
+* ldap.synchronization.personType
+* ldap.synchronization.groupMemberAttributeName
+* ldap.synchronization.enableProgressEstimation
+
+### Generic
+* ldap.java.naming.factory.initial
+* ldap.java.naming.provider.url
+* ldap.java.naming.ldap.factory.socket
+* ldap.java.naming.security.protocol (limitation/bug in Alfresco code prevents correct use of usage-specific setting)
+* ldap.java.naming.security.authentication
+* ldap.java.naming.security.principal
+* ldap.java.naming.security.credentials
+* ldap.java.naming.read.timeout
+
+The following only affect synchronization at the moment, but may be generic in the future:
+* ldap.com.sun.jndi.ldap.connect.pool
+* ldap.pooling.com.sun.jndi.ldap.connect.timeout
+
+The following only support global + tenant-specific settings:
+* ldap.truststore.path
+* ldap.truststore.passphrase
+* ldap.truststore.type
+* ldap.pooling.com.sun.jndi.ldap.connect.pool.authentication
+* ldap.pooling.com.sun.jndi.ldap.connect.pool.debug
+* ldap.pooling.com.sun.jndi.ldap.connect.pool.initsize
+* ldap.pooling.com.sun.jndi.ldap.connect.pool.maxsiz
+* ldap.pooling.com.sun.jndi.ldap.connect.pool.prefsize
+* ldap.pooling.com.sun.jndi.ldap.connect.pool.protocol
+* ldap.pooling.com.sun.jndi.ldap.connect.pool.timeout
