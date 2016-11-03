@@ -47,9 +47,34 @@ This example illustrates how it is possible to use a single LDAP subsystem insta
 
 The following lists all the supported (base) properties and maps them to the corresponding name used in the Alfresco documentation. All properties that already start with _ldap.authentication_ or _ldap.synchronization_ only apply to the specific functionality and there is no global setting. Except for _ldap.enabledTenants_, all properties support tenant-specific overrides. In order to define a tenant-specific override, simply insert the name of the tenant immediately after _ldap.authentication_, _ldap.synchronization_ or _ldap_.
 
-| Name | Name in Alfresco documentation |
-| :--- | :-- |
-| ldap.enabledTenants | N/A |
-| ldap.enabledTenants | N/A |
-| ldap.enabledTenants | N/A |
-| ldap.enabledTenants | N/A |
+| Name | Name in Alfresco documentation | Description |
+| :--- | :-- | :-- |
+| ldap.enabledTenants | N/A | Defines the set of tenants handled by the subsystem instance |
+| ldap.authentication.active | ldap.authentication.active |  |
+| ldap.authentication.allowGuestLogin | ldap.authentication.allowGuestLogin |  |
+| ldap.authentication.stripTenantDomainForAuthentication | N/A | Defines if the tenant domain suffix should be stripped from the user name before passing it on to the LDAP system for lookup / authentication |
+| ldap.authentication.userNameFormat | ldap.authentication.userNameFormat |  |
+| ldap.authentication.escapeCommasInBind | ldap.authentication.escapeCommasInBind |  |
+| ldap.authentication.escapeCommasInUid | ldap.authentication.escapeCommasInUid |  |
+| ldap.authentication.defaultAdministratorUserNames | ldap.authentication.defaultAdministratorUserNames |  |
+| ldap.authentication.authenticateFTP | ldap.authentication.authenticateFTP |  |
+| ldap.synchronization.active | ldap.synchronization.active|  |
+| ldap.synchronization.queryBatchSize | ldap.synchronization.queryBatchSize |  |
+| ldap.synchronization.attributeBatchSize | ldap.synchronization.attributeBatchSize |  |
+| ldap.synchronization.groupQuery | ldap.synchronization.groupQuery |  |
+| ldap.synchronization.groupDifferentialQuery | ldap.synchronization.groupDifferentialQuery |  |
+| ldap.synchronization.personQuery | ldap.synchronization.personQuery |  |
+| ldap.synchronization.personDifferentialQuery | ldap.synchronization.personDifferentialQuery |  |
+| ldap.synchronization.groupSearchBase | ldap.synchronization.groupSearchBase |  |
+| ldap.synchronization.userSearchBase | ldap.synchronization.userSearchBase |  |
+| ldap.synchronization.modifyTimestampAttributeName | ldap.synchronization.modifyTimestampAttributeName |  |
+| ldap.synchronization.timestampFormat | ldap.synchronization.timestampFormat |  |
+| ldap.synchronization.userIdAttributeName | ldap.synchronization.userIdAttributeName |  |
+| ldap.synchronization.userFirstNameAttributeName | ldap.synchronization.userFirstNameAttributeName |  |
+| ldap.synchronization.userLastNameAttributeName | ldap.synchronization.userLastNameAttributeName |  |
+| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
+| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
+| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
+| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
+| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
+| ldap.synchronization.userEmailAttributeName | ldap.synchronization.userEmailAttributeName |  |
