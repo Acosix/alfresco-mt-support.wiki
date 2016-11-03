@@ -2,6 +2,8 @@ This module adds two new authentication subsystems: _mt-ldap_ and _mt-ldap-ad_
 
 These subsystems support configuring one (or more) LDAP servers to act as the authentication system and user registry for a variable number of tenants in an Alfresco system. They use an enhanced configuration mechanism that allows administrators to define global / general settings for all tenants and override specific properties on a per-tenant basis as needed to address specific requirements.
 
+The multi-tenant LDAP authentication subsystems support password-based Share login, HTTP BASIC (WebDAV / AOS), FTP and CMIS authentication. Similar to the default LDAP subsystems they cannot be used for single sign-on (SSO) use cases, e.g. authenticating CIFS.
+
 # Configuration
 
 ## Activation
