@@ -1,6 +1,6 @@
 This module enhances the Synchronization subsystem to support synchronization with user and group registries for all / any tenant of an Alfresco system.
 
-# Activation
+## Activation
 
 The enhancement to the Synchronization subsystem is enabled by default when the module is installed but only processes the default tenant unless configured via the _synchronization.enabledTenants_ configuration property, i.e.:
 ```
@@ -10,7 +10,7 @@ synchronization.enabledTenants=-default-,firstTenantDomain,secondTenantDomain
 
 In order to completely disable the enhancement the property _acosix.mtsupport.synchronization.enableMultiTenantUserRegistrySynchronization_ can be set to *false* in the alfresco-global.properties file.
 
-# Differences to default Alfresco Synchronization
+## Differences to default Alfresco Synchronization
 
 The multi-tenant synchronization feature of this module will disable the default synchronization job and set up an individual job for each of the enabled tenants. These will trigger synchronizations only for their respective tenant and use only those user / group registries that are enabled for that tenant. For any tenant other than the default system tenant, the only user / group registries that are capable of handling a tenant are provided by the [Multi-Tenant LDAP/AD](Multi-Tenant-LDAP-Authentication-and-User-Registry) subsystems.
 
