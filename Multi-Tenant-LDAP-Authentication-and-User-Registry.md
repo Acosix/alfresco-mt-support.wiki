@@ -15,7 +15,7 @@ enables a single _mt-ldap_ instance called _acosix_.
 As per the [Alfresco documentation](http://docs.alfresco.com/5.1/tasks/subsystem-classpath.html) you typically configure any custom properties in a custom \*.properties file in the extension classpath. For the instance configured above this would be in _<configRoot>/alfresco/extension/subsystems/Authentication/mt-ldap/acosix/\*.properties_.
 As long as you only use a single instance of either _mt-ldap_ and _mt-ldap-ad_ you also use alfresco-global.properties to configure custom properties. Beware that if you have multiple instances or at least one of each configured, any settings in alfresco-global.properties will be used for all the instances.
 
-By default the subsystems are enabled only for the default tenant which also exists on servers without multi-tenancy enabled. If multiple instances of the subsystems are used, each can be configured to serve only a specific subset of the tenants enabled on the system. This can be controlled via the _ldap.enabledTenants_ configuration property, i.e.:
+By default the subsystems are enabled only for the default tenant which also exists on servers without multi-tenancy enabled. If multiple instances of the subsystems are used, each can be configured to serve only a specific subset of the tenants enabled on the system. This can be controlled via the "ldap.enabledTenants" configuration property, i.e.:
 ```
 # list multiple tenants in comma-separated form - "-default-" is special name for the default/global tenant
 ldap.enabledTenants=-default-,firstTenantDomain,secondTenantDomain
