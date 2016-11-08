@@ -107,6 +107,9 @@ This module supports all the [configuration properties](http://docs.alfresco.com
 * ldap.synchronization.personType
 * ldap.synchronization.groupMemberAttributeName
 * ldap.synchronization.enableProgressEstimation
+* ldap.synchronization.userAccountStatusProperty
+* ldap.synchronization.disabledAccountPropertyValue (LDAP only)
+* ldap.synchronization.disabledAccountPropertyValueCanBeNull (LDAP only)
 
 For custom attribute mappings and attribute defaults:
 * ldap.synchronization.personAttributeMapping.customMappings
@@ -138,6 +141,8 @@ The following only support global + tenant-specific settings:
 * ldap.truststore.path
 * ldap.truststore.passphrase
 * ldap.truststore.type
+
+The following only support global settings (they are actually global to the JVM - when multiple LDAP subsystems are configured they should use identical settings to avoid inconsistencies):
 * ldap.pooling.com.sun.jndi.ldap.connect.pool.authentication
 * ldap.pooling.com.sun.jndi.ldap.connect.pool.debug
 * ldap.pooling.com.sun.jndi.ldap.connect.pool.initsize
