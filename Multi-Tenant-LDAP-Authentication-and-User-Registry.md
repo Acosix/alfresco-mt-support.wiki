@@ -20,7 +20,8 @@ As long as you only use a single instance of either _mt-ldap_ and _mt-ldap-ad_ y
 By default the subsystems are enabled only for the default tenant which also exists on servers without multi-tenancy enabled. If multiple instances of the subsystems are used, each can be configured to serve only a specific subset of the tenants enabled on the system. This can be controlled via the "ldap.enabledTenants" configuration property, i.e.:
 ```
 # list multiple tenants in comma-separated form - "-default-" is special name for the default/global tenant
-ldap.enabledTenants=-default-,firstTenantDomain,secondTenantDomain
+# note that Alfresco always handles tenants with lower-cased names
+ldap.enabledTenants=-default-,firsttenantdomain,secondtenantdomain
 ```
 
 ## Reusable and Tenant-specific Settings
@@ -34,7 +35,7 @@ ldap.myDomain.java.naming.provider.url=ldap://openldap.domain.com:389
 # reusable setting for authentication and all tenants
 ldap.authentication.java.naming.provider.url=ldap://openldap.domain.com:389
 # setting specific to authentication for the tenant "myDomain"
-ldap.authentication.myDomain.java.naming.provider.url=ldap://openldap.domain.com:389
+ldap.authentication.mydomain.java.naming.provider.url=ldap://openldap.domain.com:389
 # setting specific to authentication for the default tenant
 ldap.authentication.-default-.java.naming.provider.url=ldap://openldap.domain.com:389
 ```
@@ -69,7 +70,7 @@ This module supports all the [configuration properties](http://docs.alfresco.com
 
 ### Meta
 
-* ldap.enabledTenants
+* ldap.enabledTenants (Alfresco always handles tenants with lower-cased names)
 
 ### Authentication-only
 
