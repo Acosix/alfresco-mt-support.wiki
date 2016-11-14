@@ -5,7 +5,8 @@ This module enhances the Synchronization subsystem to support synchronization wi
 The enhancement to the Synchronization subsystem is enabled by default when the module is installed but only processes the default tenant unless configured via the _synchronization.enabledTenants_ configuration property, i.e.:
 ```
 # list multiple tenants in comma-separated form - "-default-" is special name for the default/global tenant
-synchronization.enabledTenants=-default-,firstTenantDomain,secondTenantDomain
+# note that Alfresco always handles tenants with lower-cased names
+synchronization.enabledTenants=-default-,firsttenantdomain,secondtenantdomain
 ```
 
 In order to completely disable the enhancement the property "acosix.mtsupport.synchronization.enableMultiTenantUserRegistrySynchronization" can be set to *false* in the alfresco-global.properties file.
@@ -22,7 +23,7 @@ This module allows a system administrator to individually define some configurat
 # global schedule for all synchronizations
 synchronization.import.cron=0 0 0 * * ?
 # run the synchronization for tenant "myDomain" at a different time
-synchronization.myDomain.import.cron=0 0 1 * * ?
+synchronization.mydomain.import.cron=0 0 1 * * ?
 # perform differential synchronization by default
 synchronization.synchronizeChangesOnly=true
 # always perform full syncs for the default system tenant
